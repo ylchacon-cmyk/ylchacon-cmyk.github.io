@@ -8,7 +8,9 @@
   --border: #d9e1ec;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
