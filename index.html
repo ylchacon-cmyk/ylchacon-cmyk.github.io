@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ylchacon-cmyk | Mi primera web</title>
+    <style>
+      :root {
+        --bg: #0b1020;
+        --card: #131b33;
+        --text: #eef2ff;
+        --muted: #a5b4fc;
+        --accent: #38bdf8;
+        --accent-2: #818cf8;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: radial-gradient(circle at top, #172554, var(--bg) 55%);
+        color: var(--text);
+        line-height: 1.6;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        backdrop-filter: blur(10px);
+        background: rgba(11, 16, 32, 0.75);
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+      .nav {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 1rem 1.25rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .nav a { color: var(--text); text-decoration: none; margin-left: 1rem; font-size: 0.95rem; }
+      .nav a:hover { color: var(--accent); }
+      .container { max-width: 980px; margin: 0 auto; padding: 3rem 1.25rem; }
+      .hero {
+        padding: 3rem 0 2rem;
+        display: grid;
+        gap: 1.25rem;
+      }
+      .badge {
+        display: inline-block;
+        width: fit-content;
+        padding: 0.3rem 0.75rem;
+        border-radius: 999px;
+        background: rgba(56, 189, 248, 0.15);
+        color: var(--accent);
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+      h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; }
+      .hero p { color: #cbd5e1; max-width: 60ch; }
+      .btn {
+        display: inline-block;
+        width: fit-content;
+        padding: 0.8rem 1.35rem;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: #061024;
+        font-weight: 700;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 14px;
+        padding: 1.35rem;
+      }
+      .card h3 { margin-bottom: 0.4rem; color: var(--accent); }
+      .card p { color: #cbd5e1; font-size: 0.95rem; }
+      form {
+        display: grid;
+        gap: 0.85rem;
+        max-width: 520px;
+        margin-top: 1rem;
+      }
+      input, textarea {
+        width: 100%;
+        padding: 0.75rem 0.9rem;
+        border-radius: 10px;
+        border: 1px solid rgba(255,255,255,0.14);
+        background: rgba(11, 16, 32, 0.8);
+        color: var(--text);
+        font: inherit;
+      }
+      footer {
+        text-align: center;
+        color: #94a3b8;
+        padding: 2.5rem 1rem;
+        border-top: 1px solid rgba(255,255,255,0.08);
+        margin-top: 3rem;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="nav">
+        <strong>ylchacon-cmyk</strong>
+        <div>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#sobre-mi">Sobre mí</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <span class="badge">Web publicada en GitHub Pages</span>
+        <h1>Hola, estoy construyendo mi presencia digital.</h1>
+        <p>
+          Esta es mi primera página web completa: rápida, adaptable a celulares y lista para crecer con nuevos proyectos.
+        </p>
+        <a class="btn" href="#contacto">Escríbeme</a>
+      </section>
+
+      <section id="proyectos" class="grid">
+        <article class="card">
+          <h3>Proyecto 01</h3>
+          <p>Portafolio personal hecho con HTML y CSS moderno sin dependencias pesadas.</p>
+        </article>
+        <article class="card">
+          <h3>Proyecto 02</h3>
+          <p>Experimentos de diseño, automatización y aprendizaje continuo en GitHub.</p>
+        </article>
+        <article class="card">
+          <h3>Proyecto 03</h3>
+          <p>Próximamente: una herramienta o app interactiva publicada en línea.</p>
+        </article>
+      </section>
+
+      <section id="sobre-mi" style="margin-top: 3rem;">
+        <h2>Sobre mí</h2>
+        <p style="color: #cbd5e1; margin-top: 0.5rem; max-width: 65ch;">
+          Cambia este texto por tu historia, carrera o lo que te gusta crear.
+        </p>
+      </section>
+
+      <section id="contacto" style="margin-top: 3rem;">
+        <h2>Contacto</h2>
+        <form id="contactForm">
+          <input type="text" placeholder="Tu nombre" required />
+          <input type="email" placeholder="Tu correo" required />
+          <textarea rows="4" placeholder="Cuéntame en qué te ayudo..." required></textarea>
+          <button class="btn" type="submit">Enviar mensaje</button>
+          <p id="statusMsg" style="color: var(--accent); font-size: 0.92rem;"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      © 2026 ylchacon-cmyk · Publicado con GitHub Pages
+    </footer>
+
+    <script>
+      const form = document.getElementById("contactForm");
+      const statusMsg = document.getElementById("statusMsg");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        statusMsg.textContent = "Listo: formulario probado en local (conecta Formspree o similar para recibir correos reales).";
+        form.reset();
+      });
+    </script>
+  </body>
+</html>
